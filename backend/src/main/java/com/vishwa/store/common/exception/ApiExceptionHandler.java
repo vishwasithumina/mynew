@@ -1,7 +1,6 @@
 package com.vishwa.store.common.exception;
 
-import com.vishwa.store.catalog.application.DuplicateSkuException;
-import com.vishwa.store.catalog.application.ProductNotFoundException;
+import com.vishwa.store.catalog.application.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -12,14 +11,19 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
-    @ExceptionHandler(ProductNotFoundException.class)
-    ProblemDetail handleNotFound(ProductNotFoundException exception) {
-        return problem(HttpStatus.NOT_FOUND, "Product not found", exception.getMessage());
+    @ExceptionHandler({ProductNotFoundException.class, CategoryNotFoundException.class})
+    ProblemDetail handleNotFound(RuntimeException exception) {
+        return problem(HttpStatus.NOT_FOUND, "Resource not found", exception.getMessage());
     }
 
-    @ExceptionHandler(DuplicateSkuException.class)
-    ProblemDetail handleDuplicateSku(DuplicateSkuException exception) {
-        return problem(HttpStatus.CONFLICT, "Duplicate SKU", exception.getMessage());
+    @ExceptionHandler({DuplicateSkuException.class, DuplicateCategoryException.class})
+    ProblemDetail handleConflict(RuntimeException exception) {
+        return problem(HttpStatus.CONFLICT, "Resource conflict", exception.getMessage());
+    }
+
+    @ExceptionHandler(CategoryInUseException.class)
+    ProblemDetail handleCategoryInUse(CategoryInUseException exception) {
+        return problem(HttpStatus.CONFLICT, "Category is in use", exception.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

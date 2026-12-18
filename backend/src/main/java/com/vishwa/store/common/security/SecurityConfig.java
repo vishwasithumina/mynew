@@ -19,8 +19,9 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/products", "/api/v1/products/**").permitAll()
-                .requestMatchers("/api/v1/products/**").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/products", "/api/v1/products/**",
+                    "/api/v1/categories", "/api/v1/categories/**").permitAll()
+                .requestMatchers("/api/v1/products/**", "/api/v1/categories/**").authenticated()
                 .anyRequest().authenticated())
             .httpBasic(Customizer.withDefaults())
             .build();

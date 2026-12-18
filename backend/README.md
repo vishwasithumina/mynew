@@ -32,7 +32,19 @@ Each module owns its API, application/service, domain and infrastructure code. A
 - `PUT /api/v1/products/{id}` — authenticated product update
 - `DELETE /api/v1/products/{id}` — authenticated product deletion
 
-Product writes currently use Spring Security HTTP Basic authentication as a temporary access gate. The scaffold does not yet include user accounts, roles, or admin authorization; replace this with the identity module before production. Public product reads expose products regardless of status for now; storefront filtering is a follow-up.
+## Category API
+- `GET /api/v1/categories` — public category list
+- `GET /api/v1/categories/{id}` — public category details
+- `POST /api/v1/categories` — authenticated category creation
+- `PUT /api/v1/categories/{id}` — authenticated category update
+- `DELETE /api/v1/categories/{id}` — authenticated category deletion; rejected while products reference it
+
+Product create/update requests may include `categoryId`. It is optional to preserve support for uncategorized products. Category names and slugs are unique; slugs are normalized to lowercase.
+
+Product writes and category writes currently use Spring Security HTTP Basic authentication as a temporary access gate. The scaffold does not yet include user accounts, roles, or admin authorization; replace this with the identity module before production. Public product reads expose products regardless of status for now; storefront filtering is a follow-up.
+
+## Database
+Flyway V1 creates products. Flyway V2 creates categories and adds the nullable product-to-category foreign key, preserving existing products.
 
 ## Configuration
 Copy `.env.example` to `.env` and provide local values. Never commit real credentials. The datasource password fallback is development-only; replace it outside local development.

@@ -31,6 +31,10 @@ public class Product {
     @Column(nullable = false, length = 20)
     private ProductStatus status;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", foreignKey = @ForeignKey(name = "fk_products_category"))
+    private Category category;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -39,13 +43,15 @@ public class Product {
 
     protected Product() {}
 
-    public Product(String name, String sku, String description, BigDecimal price, int stockQuantity, ProductStatus status) {
+    public Product(String name, String sku, String description, BigDecimal price, int stockQuantity,
+                   ProductStatus status, Category category) {
         this.name = name;
         this.sku = sku;
         this.description = description;
         this.price = price;
         this.stockQuantity = stockQuantity;
         this.status = status;
+        this.category = category;
     }
 
     @PrePersist
@@ -56,17 +62,17 @@ public class Product {
     }
 
     @PreUpdate
-    void onUpdate() {
-        updatedAt = Instant.now();
-    }
+    void onUpdate() { updatedAt = Instant.now(); }
 
-    public void update(String name, String sku, String description, BigDecimal price, int stockQuantity, ProductStatus status) {
+    public void update(String name, String sku, String description, BigDecimal price, int stockQuantity,
+                       ProductStatus status, Category category) {
         this.name = name;
         this.sku = sku;
         this.description = description;
         this.price = price;
         this.stockQuantity = stockQuantity;
         this.status = status;
+        this.category = category;
     }
 
     public UUID getId() { return id; }
@@ -76,6 +82,7 @@ public class Product {
     public BigDecimal getPrice() { return price; }
     public int getStockQuantity() { return stockQuantity; }
     public ProductStatus getStatus() { return status; }
+    public Category getCategory() { return category; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
 }

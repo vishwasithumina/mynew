@@ -13,6 +13,8 @@ public record ProductResponse(
     BigDecimal price,
     int stockQuantity,
     ProductStatus status,
+    UUID categoryId,
+    String categoryName,
     Instant createdAt,
     Instant updatedAt
 ) {}

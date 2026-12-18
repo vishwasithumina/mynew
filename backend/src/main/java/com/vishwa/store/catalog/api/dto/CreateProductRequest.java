@@ -3,6 +3,7 @@ package com.vishwa.store.catalog.api.dto;
 import com.vishwa.store.catalog.domain.ProductStatus;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public record CreateProductRequest(
     @NotBlank @Size(max = 120) String name,
@@ -10,5 +11,6 @@ public record CreateProductRequest(
     @Size(max = 5000) String description,
     @NotNull @DecimalMin("0.00") @Digits(integer = 10, fraction = 2) BigDecimal price,
     @NotNull @PositiveOrZero Integer stockQuantity,
-    @NotNull ProductStatus status
+    @NotNull ProductStatus status,
+    UUID categoryId
 ) {}
